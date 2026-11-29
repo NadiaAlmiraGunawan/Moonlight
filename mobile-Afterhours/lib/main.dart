@@ -1,5 +1,6 @@
 import 'package:afterhours/providers/auth.providers.dart';
 import 'package:afterhours/providers/product.providers.dart';
+import 'providers/cart.providers.dart'; 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'pages/login.page.dart'; 
@@ -18,6 +19,7 @@ class MyApp extends StatelessWidget {
         // DUA PROVIDER INI WAJIB TERDAFTAR DI SINI
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ProductProvider()), 
+        ChangeNotifierProvider(create: (_) => CartProvider()),
       ],
       child: MaterialApp(
         title: 'Afterhours App',

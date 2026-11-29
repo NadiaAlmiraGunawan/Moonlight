@@ -4,6 +4,8 @@ import 'package:afterhours/providers/product.providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import '../providers/cart.providers.dart';
+import 'cart.page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -34,6 +36,12 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Colors.brown,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) =>  CartPage()));
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
@@ -113,7 +121,7 @@ class _HomePageState extends State<HomePage> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      // TODO: Aksi Tambah ke Keranjang
+                      Provider.of<CartProvider>(context, listen: false).addToCart(product);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('${product.name} ditambahkan')),
                       );
