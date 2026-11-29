@@ -1,14 +1,17 @@
-import 'package:afterhours/config/api.config.dart';
-import 'package:afterhours/providers/cart.providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 
+// Sesuaikan import dengan nama file milikmu
+import 'package:afterhours/config/api.config.dart';
+import 'package:afterhours/providers/cart.providers.dart';
+import 'checkout.pages.dart'; 
 
 class CartPage extends StatelessWidget {
-   CartPage({super.key});
+  // Hapus 'const' karena ada variabel non-const di bawah
+  CartPage({super.key});
 
-  final currencyFormatter =  NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
+  final currencyFormatter = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +65,7 @@ class CartPage extends StatelessWidget {
                 // Bagian Total dan Checkout
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.white,
                     boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
                   ),
@@ -83,9 +86,10 @@ class CartPage extends StatelessWidget {
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: () {
-                            // Nanti kita arahkan ke halaman checkout
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Halaman Checkout belum dibuat')),
+                            // PERBAIKAN: Navigasi ke CheckoutPage
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => const CheckoutPage()),
                             );
                           },
                           style: ElevatedButton.styleFrom(
