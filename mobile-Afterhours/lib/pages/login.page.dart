@@ -1,7 +1,10 @@
-import 'package:afterhours/pages/register.page.dart';
-import 'package:afterhours/providers/auth.providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+// Sesuaikan import dengan nama file milikmu
+import 'package:afterhours/pages/register.page.dart';
+import 'package:afterhours/providers/auth.providers.dart';
+import 'homepage.dart'; // Pastikan nama file beranda kamu sesuai (homepage.dart)
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -24,13 +27,13 @@ class _LoginPageState extends State<LoginPage> {
     );
 
     if (success && mounted) {
-      // Cek Role, nanti kita arahkan ke halaman yang berbeda
-      // Sementara, kita tampilkan SnackBar sukses
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login Berhasil!')),
+      // KITA UBAH BAGIAN INI: Pindah ke HomePage
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomePage()),
       );
-      // TODO: Navigate to HomePage
     } else if (mounted) {
+      // Tampilkan pesan error jika login gagal
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(authProvider.errorMessage)),
       );
