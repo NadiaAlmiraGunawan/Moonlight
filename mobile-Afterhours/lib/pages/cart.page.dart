@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
-
-// Sesuaikan import dengan nama file milikmu
 import 'package:afterhours/config/api.config.dart';
 import 'package:afterhours/providers/cart.providers.dart';
 import 'checkout.pages.dart'; 
 
 class CartPage extends StatelessWidget {
-  // Hapus 'const' karena ada variabel non-const di bawah
   CartPage({super.key});
 
   final currencyFormatter = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
@@ -62,7 +59,6 @@ class CartPage extends StatelessWidget {
                     },
                   ),
                 ),
-                // Bagian Total dan Checkout
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: const BoxDecoration(
@@ -86,7 +82,6 @@ class CartPage extends StatelessWidget {
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: () {
-                            // PERBAIKAN: Navigasi ke CheckoutPage
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => const CheckoutPage()),

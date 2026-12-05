@@ -24,27 +24,22 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
     setState(() => _isLoading = true);
 
-    // 1. Buat Pesanan ke Backend
     final orderResponse = await OrderService.createOrder(cartProvider.items);
 
     if (orderResponse['success']) {
       final int orderId = orderResponse['data']['order_id'];
 
-      // 2. Minta Snap Token Midtrans
       final paymentResponse = await OrderService.createPayment(orderId);
 
       if (paymentResponse['success']) {
         final String redirectUrl = paymentResponse['data']['redirect_url'];
 
-        // 3. Bersihkan Keranjang
         cartProvider.clearCart();
 
-        // 4. Buka URL Pembayaran Midtrans di Browser
         if (await canLaunchUrl(Uri.parse(redirectUrl))) {
           await launchUrl(Uri.parse(redirectUrl), mode: LaunchMode.externalApplication);
         }
 
-        // 5. Kembali ke Beranda
         if (mounted) {
           Navigator.pushAndRemoveUntil(
             context,

@@ -1,10 +1,8 @@
+import 'package:afterhours/pages/bottembar.page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-// Sesuaikan import dengan nama file milikmu
 import 'package:afterhours/pages/register.page.dart';
 import 'package:afterhours/providers/auth.providers.dart';
-import 'homepage.dart'; // Pastikan nama file beranda kamu sesuai (homepage.dart)
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -20,23 +18,21 @@ class _LoginPageState extends State<LoginPage> {
 
   void _handleLogin() async {
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
-    
+
     final success = await authProvider.login(
       _emailController.text,
       _passwordController.text,
     );
 
     if (success && mounted) {
-      // KITA UBAH BAGIAN INI: Pindah ke HomePage
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const HomePage()),
+        MaterialPageRoute(builder: (context) => const MainPage()),
       );
     } else if (mounted) {
-      // Tampilkan pesan error jika login gagal
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(authProvider.errorMessage)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(authProvider.errorMessage)));
     }
   }
 
@@ -57,10 +53,14 @@ class _LoginPageState extends State<LoginPage> {
               const Text(
                 'Afterhours',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.brown),
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.brown,
+                ),
               ),
               const SizedBox(height: 40),
-              
+
               TextField(
                 controller: _emailController,
                 decoration: const InputDecoration(
@@ -71,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                 keyboardType: TextInputType.emailAddress,
               ),
               const SizedBox(height: 16),
-              
+
               TextField(
                 controller: _passwordController,
                 obscureText: _isObscure,
@@ -80,13 +80,15 @@ class _LoginPageState extends State<LoginPage> {
                   border: const OutlineInputBorder(),
                   prefixIcon: const Icon(Icons.lock),
                   suffixIcon: IconButton(
-                    icon: Icon(_isObscure ? Icons.visibility : Icons.visibility_off),
+                    icon: Icon(
+                      _isObscure ? Icons.visibility : Icons.visibility_off,
+                    ),
                     onPressed: () => setState(() => _isObscure = !_isObscure),
                   ),
                 ),
               ),
               const SizedBox(height: 24),
-              
+
               ElevatedButton(
                 onPressed: authProvider.isLoading ? null : _handleLogin,
                 style: ElevatedButton.styleFrom(
@@ -98,13 +100,15 @@ class _LoginPageState extends State<LoginPage> {
                     ? const CircularProgressIndicator(color: Colors.white)
                     : const Text('Login', style: TextStyle(fontSize: 16)),
               ),
-              
+
               const SizedBox(height: 16),
               TextButton(
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const RegisterPage()),
+                    MaterialPageRoute(
+                      builder: (context) => const RegisterPage(),
+                    ),
                   );
                 },
                 child: const Text('Belum punya akun? Daftar di sini'),

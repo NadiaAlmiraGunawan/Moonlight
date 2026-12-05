@@ -1,11 +1,10 @@
 import 'package:afterhours/config/api.config.dart';
-import 'package:afterhours/providers/auth.providers.dart';
+import 'package:afterhours/pages/cart.page.dart';
+import 'package:afterhours/providers/cart.providers.dart';
 import 'package:afterhours/providers/product.providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
-import '../providers/cart.providers.dart';
-import 'cart.page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -18,16 +17,13 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    // Memanggil data produk saat halaman pertama kali dibuka
     Future.microtask(() => Provider.of<ProductProvider>(context, listen: false).fetchProducts());
   }
 
-  // Formatter untuk Rupiah
   final currencyFormatter = NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0);
 
   @override
   Widget build(BuildContext context) {
-    final authProvider = Provider.of<AuthProvider>(context);
     final productProvider = Provider.of<ProductProvider>(context);
 
     return Scaffold(
@@ -39,17 +35,12 @@ class _HomePageState extends State<HomePage> {
           IconButton(
             icon: const Icon(Icons.shopping_cart),
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) =>  CartPage()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => CartPage()),
+              );
             },
           ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () {
-              authProvider.logout();
-              // Kembali ke halaman login (kita akan perbaiki routing-nya nanti)
-              Navigator.pushReplacementNamed(context, '/login'); 
-            },
-          )
         ],
       ),
       body: productProvider.isLoading
@@ -59,29 +50,27 @@ class _HomePageState extends State<HomePage> {
               : GridView.builder(
                   padding: const EdgeInsets.all(16),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, // Tampilkan 2 kolom
-                    childAspectRatio: 0.75, // Rasio lebar dan tinggi kotak
+                    crossAxisCount: 2,
+                    childAspectRatio: 0.75,
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
                   ),
                   itemCount: productProvider.products.length,
                   itemBuilder: (context, index) {
                     final product = productProvider.products[index];
-                    return _buildProductCard(product);
+                    return _buildProductCard(context, product);
                   },
                 ),
     );
   }
 
-  // Widget untuk mendesain satu kotak produk
-  Widget _buildProductCard(dynamic product) {
+  Widget _buildProductCard(BuildContext context, dynamic product) {
     return Card(
       elevation: 3,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Bagian Gambar
           Expanded(
             child: ClipRRect(
               borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
@@ -98,8 +87,6 @@ class _HomePageState extends State<HomePage> {
                     ),
             ),
           ),
-          
-          // Bagian Teks & Tombol
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
@@ -123,7 +110,7 @@ class _HomePageState extends State<HomePage> {
                     onPressed: () {
                       Provider.of<CartProvider>(context, listen: false).addToCart(product);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('${product.name} ditambahkan')),
+                        SnackBar(content: Text('${product.name} ditambahkan ke keranjang')),
                       );
                     },
                     style: ElevatedButton.styleFrom(
