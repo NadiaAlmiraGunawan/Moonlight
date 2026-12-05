@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const orderController = require("../controllers/order.controller");
+const orderController = require("../controllers/orders.controller");
 const { verifyToken } = require("../middlewares/auth.middleware");
 const { isAdmin } = require("../middlewares/role.middleware");
 
