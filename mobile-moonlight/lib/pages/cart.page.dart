@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
-import 'package:afterhours/config/api.config.dart';
-import 'package:afterhours/providers/cart.providers.dart';
-import 'checkout.pages.dart'; 
+import '../providers/cart.providers.dart';
+import '../config/api.config.dart';
+import 'checkout.pages.dart';
 
 class CartPage extends StatelessWidget {
   CartPage({super.key});
@@ -16,12 +16,12 @@ class CartPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Keranjang Belanja'),
-        backgroundColor: Colors.brown,
-        foregroundColor: Colors.white,
+        title: const Text('Keranjang'),
       ),
       body: cartProvider.items.isEmpty
-          ? const Center(child: Text('Keranjang masih kosong'))
+          ? const Center(
+              child: Text('Keranjang masih kosong', style: TextStyle(color: Colors.grey)),
+            )
           : Column(
               children: [
                 Expanded(
@@ -29,27 +29,40 @@ class CartPage extends StatelessWidget {
                     itemCount: cartProvider.items.length,
                     itemBuilder: (context, index) {
                       final item = cartProvider.items[index];
-                      return Card(
+                      return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1E1E1E),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                         child: ListTile(
-                          leading: item.product.image != null
-                              ? Image.network(
-                                  '${ApiConfig.imageUrl}${item.product.image}',
-                                  width: 50, height: 50, fit: BoxFit.cover,
-                                )
-                              : const Icon(Icons.image),
-                          title: Text(item.product.name),
-                          subtitle: Text(currencyFormatter.format(item.product.price)),
+                          leading: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: item.product.image != null
+                                ? Image.network(
+                                    '${ApiConfig.imageUrl}${item.product.image}',
+                                    width: 50, height: 50, fit: BoxFit.cover,
+                                  )
+                                : Container(
+                                    width: 50, height: 50, color: Colors.grey[800],
+                                    child: const Icon(Icons.image, color: Colors.grey),
+                                  ),
+                          ),
+                          title: Text(item.product.name, style: const TextStyle(color: Colors.white)),
+                          subtitle: Text(
+                            currencyFormatter.format(item.product.price),
+                            style: const TextStyle(color: Color(0xFFF5E6D3)),
+                          ),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.remove_circle, color: Colors.red),
+                                icon: const Icon(Icons.remove_circle_outline, color: Colors.grey),
                                 onPressed: () => cartProvider.removeFromCart(item.product),
                               ),
-                              Text('${item.quantity}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                              Text('${item.quantity}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
                               IconButton(
-                                icon: const Icon(Icons.add_circle, color: Colors.green),
+                                icon: const Icon(Icons.add_circle_outline, color: Color(0xFFF5E6D3)),
                                 onPressed: () => cartProvider.addToCart(item.product),
                               ),
                             ],
@@ -60,24 +73,24 @@ class CartPage extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(24),
                   decoration: const BoxDecoration(
-                    color: Colors.white,
-                    boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
+                    color: Color(0xFF1E1E1E),
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                   ),
                   child: Column(
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total Harga', style: TextStyle(fontSize: 16)),
+                          const Text('Total Harga', style: TextStyle(fontSize: 16, color: Colors.grey)),
                           Text(
                             currencyFormatter.format(cartProvider.totalPrice),
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.brown),
+                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFFF5E6D3)),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -87,12 +100,7 @@ class CartPage extends StatelessWidget {
                               MaterialPageRoute(builder: (context) => const CheckoutPage()),
                             );
                           },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.brown,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                          ),
-                          child: const Text('Lanjut ke Pembayaran'),
+                          child: const Text('Checkout', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                         ),
                       )
                     ],
