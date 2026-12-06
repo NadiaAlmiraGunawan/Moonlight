@@ -15,7 +15,7 @@ class _MainPageState extends State<MainPage> {
 
   final List<Widget> _pages = [
     const HomePage(),
-    const OrderHistoryPage(),
+    const HistoryOrderPage(),
     const Center(child: Text('Halaman Reservasi (Segera Hadir)')),
     const ProfilePage(),
   ];
