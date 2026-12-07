@@ -1,9 +1,9 @@
+import 'package:afterhours/config/api.config.dart';
+import 'package:afterhours/pages/admin/admin_detailproduct.page.dart';
+import 'package:afterhours/pages/admin/admin_product_form.page.dart';
+import 'package:afterhours/providers/product.providers.dart';
+import 'package:afterhours/services/admin/product.services.dart';
 import 'package:flutter/material.dart';
-import 'package:moonlight/config/api.config.dart';
-import 'package:moonlight/pages/admin/admin_detailproduct.page.dart';
-import 'package:moonlight/pages/admin/admin_product_form.page.dart';
-import 'package:moonlight/providers/product.providers.dart';
-import 'package:moonlight/services/admin/product.services.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 

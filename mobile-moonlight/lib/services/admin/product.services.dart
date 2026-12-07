@@ -1,6 +1,6 @@
 import 'dart:convert';
+import 'package:afterhours/services/api.service.dart';
 import 'package:http/http.dart' as http;
-import 'package:moonlight/services/api.service.dart';
 
 class AdminProductService {
   static Future<Map<String, dynamic>> createProduct({

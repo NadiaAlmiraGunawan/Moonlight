@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:moonlight/services/api.service.dart';
+
+import 'package:afterhours/services/api.service.dart';
 
 class AdminReservationService {
   static Future<List<dynamic>> getAllReservations() async {

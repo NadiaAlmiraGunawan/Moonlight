@@ -1,6 +1,6 @@
+import 'package:afterhours/pages/login.page.dart';
+import 'package:afterhours/providers/auth.providers.dart';
 import 'package:flutter/material.dart';
-import 'package:moonlight/pages/login.page.dart';
-import 'package:moonlight/providers/auth.providers.dart';
 import 'package:provider/provider.dart';
 
 

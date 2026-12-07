@@ -1,7 +1,6 @@
+import 'package:afterhours/config/api.config.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:moonlight/config/api.config.dart';
-
 class AdminProductDetailPage extends StatelessWidget {
   final dynamic product;
 
