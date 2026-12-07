@@ -1,9 +1,11 @@
-import 'package:afterhours/pages/bottembar.page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+// Sesuaikan path import dengan struktur folder milikmu
 import '../providers/auth.providers.dart';
 import 'register.page.dart';
+import 'cust/bottembar.page.dart';
+import 'admin/admin_main.page.dart'; // <-- Import halaman utama admin
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -26,10 +28,21 @@ class _LoginPageState extends State<LoginPage> {
     );
 
     if (success && mounted) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const MainPage()),
-      );
+      final role = authProvider.user?.role;
+      
+      if (role == 'admin') {
+        // Jika Admin, arahkan ke AdminMainPage
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const AdminMainPage()),
+        );
+      } else {
+        // Jika Customer, arahkan ke MainPage
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const MainPage()),
+        );
+      }
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(authProvider.errorMessage)),
@@ -54,6 +67,7 @@ class _LoginPageState extends State<LoginPage> {
                 'assets/logo/logo.png',
                 height: 120,
                 fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => const Icon(Icons.local_cafe, size: 120, color: Color(0xFFF5E6D3)),
               ),
               const SizedBox(height: 20),
               const Text(
@@ -73,10 +87,10 @@ class _LoginPageState extends State<LoginPage> {
                 controller: _emailController,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  labelText: 'Email ',
+                  labelText: 'Email Address',
                   labelStyle: const TextStyle(color: Colors.grey),
                   filled: true,
-                  fillColor: const Color(0xFF1E1E1E),
+                  fillColor: const Color(0xFF3E2723), // Cokelat Gelap
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide.none,
@@ -95,7 +109,7 @@ class _LoginPageState extends State<LoginPage> {
                   labelText: 'Password',
                   labelStyle: const TextStyle(color: Colors.grey),
                   filled: true,
-                  fillColor: const Color(0xFF1E1E1E),
+                  fillColor: const Color(0xFF3E2723), // Cokelat Gelap
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide.none,
