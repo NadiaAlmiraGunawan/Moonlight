@@ -24,6 +24,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
   }
 
   void _fetchDetail() async {
+    setState(() => _isLoading = true);
     try {
       final response = await OrderService.getOrderDetail(widget.orderId);
       if (response['success']) {
@@ -35,6 +36,45 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
     } catch (e) {
       setState(() => _isLoading = false);
     }
+  }
+
+  void _cancelOrder() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF3E2723),
+        title: const Text('Batalkan Pesanan', style: TextStyle(color: Colors.white)),
+        content: const Text('Apakah Anda yakin ingin membatalkan pesanan ini?', style: TextStyle(color: Colors.grey)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Tidak', style: TextStyle(color: Colors.grey)),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(ctx);
+              final response = await OrderService.cancelOrder(widget.orderId);
+              if (response['success']) {
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Pesanan berhasil dibatalkan')),
+                  );
+                  _fetchDetail();
+                }
+              } else {
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(response['message'] ?? 'Gagal membatalkan pesanan')),
+                  );
+                }
+              }
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Ya, Batalkan', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -49,11 +89,12 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
               ? const Center(child: Text('Pesanan tidak ditemukan', style: TextStyle(color: Colors.grey)))
               : Column(
                   children: [
+                    // Card Informasi Pesanan
                     Container(
                       padding: const EdgeInsets.all(24.0),
                       margin: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E1E1E),
+                        color: const Color(0xFF3E2723),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
@@ -65,7 +106,8 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               const Text('Status Pesanan', style: TextStyle(color: Colors.grey)),
                               Chip(
                                 label: Text(_order!['status'].toUpperCase()),
-                                backgroundColor: _order!['status'] == 'pending' ? Colors.orange : Colors.green,
+                                backgroundColor: _order!['status'] == 'pending' ? Colors.orange : (_order!['status'] == 'cancelled' ? Colors.red : Colors.green),
+                                labelStyle: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                               ),
                             ],
                           ),
@@ -81,9 +123,27 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               ),
                             ],
                           ),
+                          
+                          // Tombol Batalkan (Hanya muncul jika status pending)
+                          if (_order!['status'] == 'pending') ...[
+                            const SizedBox(height: 16),
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: _cancelOrder,
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: Colors.red,
+                                  side: const BorderSide(color: Colors.red),
+                                ),
+                                child: const Text('Batalkan Pesanan'),
+                              ),
+                            ),
+                          ]
                         ],
                       ),
                     ),
+                    
+                    // List Produk
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
                       child: Align(

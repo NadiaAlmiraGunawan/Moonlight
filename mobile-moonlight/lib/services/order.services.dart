@@ -1,10 +1,9 @@
 import 'dart:convert';
-import 'package:afterhours/services/api.service.dart';
+import 'api.service.dart';
 
 class OrderService {
   // 1. Membuat pesanan baru
   static Future<Map<String, dynamic>> createOrder(List<dynamic> cartItems) async {
-    // Ubah format keranjang agar sesuai dengan backend
     List<Map<String, dynamic>> items = cartItems.map((item) => {
       'product_id': item.product.id,
       'quantity': item.quantity,
@@ -17,13 +16,13 @@ class OrderService {
     return jsonDecode(response.body);
   }
 
-  // 2. Meminta Snap Token Midtrans berdasarkan ID Pesanan
+  // 2. Meminta Snap Token Midtrans
   static Future<Map<String, dynamic>> createPayment(int orderId) async {
     final response = await ApiService.post('/orders/$orderId/pay', {});
     return jsonDecode(response.body);
   }
 
-    // 3. Mengambil riwayat pesanan milik customer
+  // 3. Mengambil riwayat pesanan
   static Future<List<dynamic>> getMyOrders() async {
     final response = await ApiService.get('/orders/my-orders');
     if (response.statusCode == 200) {
@@ -34,9 +33,17 @@ class OrderService {
     }
   }
 
-  // 4. Mengambil detail pesanan (termasuk produk yang dibeli)
+  // 4. Mengambil detail pesanan
   static Future<Map<String, dynamic>> getOrderDetail(int orderId) async {
     final response = await ApiService.get('/orders/$orderId');
+    return jsonDecode(response.body);
+  }
+
+  // 5. Membatalkan pesanan
+  static Future<Map<String, dynamic>> cancelOrder(int orderId) async {
+    final response = await ApiService.put('/orders/$orderId/status', {
+      'status': 'cancelled',
+    });
     return jsonDecode(response.body);
   }
 }

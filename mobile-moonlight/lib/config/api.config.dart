@@ -1,7 +1,24 @@
-class ApiConfig {
-  // Ubah 10.0.2.2 menjadi 127.0.0.1
-  static const String baseUrl = 'http://127.0.0.1:3000/api'; 
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 
-  // Untuk mengakses gambar produk
-  static const String imageUrl = 'http://127.0.0.1:3000/uploads/';
+class ApiConfig {
+  static String get baseUrl {
+    if (kIsWeb) {
+      return 'http://localhost:3000/api';
+    } else if (Platform.isAndroid) {
+      return 'http://127.0.0.1:3000/api';
+    } else {
+      return 'http://localhost:3000/api';
+    }
+  }
+
+  static String get imageUrl {
+    if (kIsWeb) {
+      return 'http://localhost:3000/uploads/';
+    } else if (Platform.isAndroid) {
+      return 'http://127.0.0.1:3000/uploads/';
+    } else {
+      return 'http://localhost:3000/uploads/';
+    }
+  }
 }

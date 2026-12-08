@@ -16,12 +16,41 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _isObscure = true;
 
   void _handleRegister() async {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    // 1. Validasi input kosong
+    if (name.isEmpty || email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Semua kolom wajib diisi!')),
+      );
+      return;
+    }
+
+    // 2. Validasi Format Email
+    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    if (!emailRegex.hasMatch(email)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Format email tidak valid! (contoh: nama@gmail.com)')),
+      );
+      return;
+    }
+
+    // 3. Validasi Password minimal 6 karakter
+    if (password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Password minimal 6 karakter!')),
+      );
+      return;
+    }
+
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     
     final success = await authProvider.register(
-      _nameController.text,
-      _emailController.text,
-      _passwordController.text,
+      name,
+      email,
+      password,
     );
 
     if (success && mounted) {
@@ -67,16 +96,9 @@ class _RegisterPageState extends State<RegisterPage> {
               TextField(
                 controller: _nameController,
                 style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: 'Full Name',
-                  labelStyle: const TextStyle(color: Colors.grey),
-                  filled: true,
-                  fillColor: const Color(0xFF1E1E1E),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                  prefixIcon: const Icon(Icons.person, color: Color(0xFFF5E6D3)),
+                  prefixIcon: Icon(Icons.person, color: Color(0xFFF5E6D3)),
                 ),
               ),
               const SizedBox(height: 16),
@@ -84,16 +106,9 @@ class _RegisterPageState extends State<RegisterPage> {
               TextField(
                 controller: _emailController,
                 style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'Email ',
-                  labelStyle: const TextStyle(color: Colors.grey),
-                  filled: true,
-                  fillColor: const Color(0xFF1E1E1E),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                  prefixIcon: const Icon(Icons.email, color: Color(0xFFF5E6D3)),
+                decoration: const InputDecoration(
+                  labelText: 'Email Address',
+                  prefixIcon: Icon(Icons.email, color: Color(0xFFF5E6D3)),
                 ),
                 keyboardType: TextInputType.emailAddress,
               ),
@@ -105,13 +120,6 @@ class _RegisterPageState extends State<RegisterPage> {
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   labelText: 'Password',
-                  labelStyle: const TextStyle(color: Colors.grey),
-                  filled: true,
-                  fillColor: const Color(0xFF1E1E1E),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
                   prefixIcon: const Icon(Icons.lock, color: Color(0xFFF5E6D3)),
                   suffixIcon: IconButton(
                     icon: Icon(_isObscure ? Icons.visibility : Icons.visibility_off, color: Colors.grey),
