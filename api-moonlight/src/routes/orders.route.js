@@ -10,6 +10,6 @@ router.get("/:id", verifyToken, orderController.getOrderDetail);
 router.post("/:id/pay", verifyToken, orderController.createPayment);
 router.post("/webhook", orderController.midtransWebhook);
 router.get("/", verifyToken, isAdmin, orderController.getAllOrders);
-router.put("/:id/status", verifyToken, isAdmin, orderController.updateStatus);
+router.put('/:id/status', verifyToken, orderController.updateStatus); 
 
 module.exports = router;
